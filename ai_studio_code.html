@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Joyería - Elegancia y Diseño</title>
+    <!-- Fuentes elegantes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de diseño (Colores y fuentes) */
+        :root {
+            --color-primario: #111111; /* Negro suave */
+            --color-secundario: #fcfbf7; /* Blanco roto / Crema */
+            --color-acento: #c5a880; /* Dorado sutil */
+            --color-texto-suave: #666666;
+            --fuente-titulos: 'Playfair Display', serif;
+            --fuente-cuerpo: 'Montserrat', sans-serif;
+            --color-whatsapp: #25d366; /* Verde WhatsApp */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            background-color: var(--color-secundario);
+            color: var(--color-primario);
+            line-height: 1.6;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-family: var(--fuente-titulos);
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--color-primario);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-primario);
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-acento);
+        }
+
+        /* --- SECCIÓN HERO (PORTADA) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            color: #ffffff;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--fuente-titulos);
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 1.5px;
+        }
+
+        .btn-lineal {
+            display: inline-block;
+            padding: 12px 35px;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-lineal:hover {
+            background-color: #ffffff;
+            color: var(--color-primario);
+        }
+
+        /* --- SECCIÓN COLECCIÓN --- */
+        .seccion {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            font-family: var(--fuente-titulos);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-weight: 400;
+            position: relative;
+        }
+
+        .titulo-seccion::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 1px;
+            background-color: var(--color-acento);
+            margin: 15px auto 0;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .producto-card {
+            background: #ffffff;
+            border: 1px solid #f0f0f0;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .producto-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .producto-info {
+            margin-bottom: 15px;
+        }
+
+        .producto-categoria {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--color-texto-suave);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .producto-nombre {
+            font-family: var(--fuente-titulos);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--color-primario);
+        }
+
+        .producto-precio {
+            color: var(--color-acento);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Botón de consulta de WhatsApp */
+        .btn-whatsapp {
+            display: block;
+            text-decoration: none;
+            background-color: transparent;
+            border: 1px solid var(--color-primario);
+            color: var(--color-primario);
+            padding: 12px 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #25d366; /* Color verde WhatsApp al pasar el cursor */
+            border-color: #25d366;
+            color: white;
+        }
+
+        /* --- SECCIÓN HISTORIA / CONCEPTO --- */
+        .sobre-nosotros {
+            background-color: #f6f4f0;
+            padding: 100px 20px;
+        }
+
+        .sobre-nosotros-contenido {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .sobre-nosotros-contenido p {
+            font-size: 1.1rem;
+            color: var(--color-texto-suave);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* --- CONTACTO / FOOTER --- */
+        footer {
+            background-color: var(--color-primario);
+            color: #ffffff;
+            padding: 80px 20px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            font-family: var(--fuente-titulos);
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            font-weight: 400;
+            color: var(--color-acento);
+        }
+
+        .footer-col p, .footer-col li {
+            font-size: 0.9rem;
+            color: #cccccc;
+            margin-bottom: 10px;
+            list-style: none;
+        }
+
+        .footer-col a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-acento);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            font-size: 0.8rem;
+            color: #888888;
+        }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .seccion {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">AURA</a>
+            <ul class="nav-links">
+                <li><a href="#coleccion">Colecciones</a></li>
+                <li><a href="#sobre-nosotros">Nuestra Historia</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Portada Principal (Hero) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elegancia Atemporal</h1>
+            <p>Joyas creadas artesanalmente con metales nobles y piedras seleccionadas</p>
+            <a href="#coleccion" class="btn-lineal">Ver Colección</a>
+        </div>
+    </section>
+
+    <!-- Colección de Productos -->
+    <section class="seccion" id="coleccion">
+        <h2 class="titulo-seccion">Piezas Destacadas</h2>
+        <div class="productos-grid">
+            
+            <!-- Producto 1 -->
+            <div class="producto-card">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=500" alt="Anillo de Oro" class="producto-img">
+                    <div class="producto-info">
+                        <div class="producto-categoria">Anillos</div>
+                        <h3 class="producto-nombre">Anillo Solitario Aurelia</h3>
+                        <p class="producto-precio">$350.00 USD</p>
+                    </div>
+                </div>
+                <!-- Enlace de WhatsApp: Reemplaza "1234567890" por tu número real -->
+                <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20el%20Anillo%20Solitario%20Aurelia." 
+                   target="_blank" 
+                   class="btn-whatsapp">
+                   Consultar por WhatsApp
+                </a>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="producto-card">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=500" alt="Collar" class="producto-img">
+                    <div class="producto-info">
+                        <div class="producto-categoria">Collares</div>
+                        <h3 class="producto-nombre">Collar Gota de Luz</h3>
+                        <p class="producto-precio">$420.00 USD</p>
+                    </div>
+                </div>
+                <!-- Enlace de WhatsApp: Reemplaza "1234567890" por tu número real -->
+                <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20el%20Collar%20Gota%20de%20Luz." 
+                   target="_blank" 
+                   class="btn-whatsapp">
+                   Consultar por WhatsApp
+                </a>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="producto-card">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&q=80&w=500" alt="Pendientes" class="producto-img">
+                    <div class="producto-info">
+                        <div class="producto-categoria">Pendientes</div>
+                        <h3 class="producto-nombre">Pendientes Aura Dorada</h3>
+                        <p class="producto-precio">$280.00 USD</p>
+                    </div>
+                </div>
+                <!-- Enlace de WhatsApp: Reemplaza "1234567890" por tu número real -->
+                <a href="https://wa.me/1234567890?text=Hola,%20me%20gustaría%20obtener%20más%20información%20sobre%20los%20Pendientes%20Aura%20Dorada." 
+                   target="_blank" 
+                   class="btn-whatsapp">
+                   Consultar por WhatsApp
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section class="sobre-nosotros" id="sobre-nosotros">
+        <div class="sobre-nosotros-contenido">
+            <h2 class="titulo-seccion">Filosofía Aura</h2>
+            <p>Creemos que cada joya cuenta una historia única. Nuestras piezas están diseñadas con un enfoque en la simplicidad, la belleza natural de los materiales y un respeto profundo por el oficio de la orfebrería tradicional. Trabajamos exclusivamente con materiales obtenidos de manera responsable.</p>
+        </div>
+    </section>
+
+    <!-- Pie de página (Footer) con Contacto -->
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Aura Joyería</h3>
+                <p>Piezas exclusivas hechas para perdurar en el tiempo.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <p>Email: contacto@aurajoyeria.com</p>
+                <p>Teléfono: +123 456 789</p>
+                <p>Showroom: Calle de la Elegancia 123, Ciudad</p>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces</h3>
+                <ul>
+                    <li><a href="#coleccion">Colección</a></li>
+                    <li><a href="#sobre-nosotros">Nuestra Historia</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Aura Joyería. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
